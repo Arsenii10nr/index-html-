@@ -1,1 +1,166 @@
-formularz
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formularz</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+}
+
+form {
+    width: 650px;
+    margin: 20px auto;
+    border: 2px solid black;
+    padding: 10px;
+}
+
+.glowny {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr;
+}
+
+.sekcja {
+    border: 1px solid black;
+    padding: 15px;
+    min-height: 170px;
+}
+
+.pytanie {
+    border: 1px solid black;
+    padding: 20px;
+    min-height: 260px;
+}
+
+.autor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 1px solid black;
+}
+
+textarea {
+    width: 90%;
+    height: 70px;
+}
+
+input, select {
+    margin: 5px;
+}
+
+.dol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.przyciski {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+}
+
+button {
+    padding: 30px 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<form>
+
+<div class="glowny">
+
+    <div class="sekcja">
+        <p>Czy uprawiasz jakiś z wymienionych sportów?</p>
+
+        <select name="sport">
+            <option>Piłka nożna</option>
+            <option>Koszykówka</option>
+            <option>Siatkówka</option>
+            <option>Tenis</option>
+            <option>Inne</option>
+        </select>
+    </div>
+
+    <div class="sekcja">
+        <p>Jakie jest twoje ulubione zwierzę?</p>
+
+        <input type="checkbox" name="zwierze" value="Pies"> Pies<br>
+        <input type="checkbox" name="zwierze" value="Kot"> Kot<br>
+        <input type="checkbox" name="zwierze" value="Koń"> Koń<br>
+        <input type="checkbox" name="zwierze" value="Inne"> Inne<br>
+
+        <p>Jeśli wybrałeś Inne, to podaj swoje ulubione zwierzę poniżej.</p>
+
+        <input type="text" name="inne" maxlength="50">
+    </div>
+
+    <div class="autor">
+        <p>Arsenii Kratsylo<br>2F</p>
+    </div>
+
+</div>
+
+<div class="pytanie">
+
+    <p>Czy uprawiasz jakiś sport?</p>
+
+    <input type="radio" name="sport2" value="Tak"> Tak<br>
+    <input type="radio" name="sport2" value="Nie"> Nie<br>
+    <input type="radio" name="sport2" value="Rzadko"> Rzadko<br>
+
+    <br>
+
+    <p>
+    Gdybyś mógł mieć supermoc, jaka by to była,
+    uzasadnij krótko swoją odpowiedź:
+    </p>
+
+    <textarea name="supermoc"></textarea>
+
+</div>
+
+<div class="dol">
+
+    <div class="sekcja">
+        Wpisz godzinę:
+        <input type="time" name="godzina"><br>
+
+        Wpisz datę:
+        <input type="date" name="data"><br>
+
+        Wybierz kolor:
+        <input type="color" name="kolor">
+    </div>
+
+    <div class="sekcja">
+        Jaka jest temperatura:
+        <input type="number" name="temperatura"><br>
+
+        Ładowanie...
+        <input type="range" name="ladowanie">
+    </div>
+
+</div>
+
+<div class="przyciski">
+
+    <button type="button">Nie znam</button>
+
+    <button type="reset">Reset</button>
+
+    <button type="submit">Wyślij formularz</button>
+
+</div>
+
+</form>
+
+</body>
+</html>
