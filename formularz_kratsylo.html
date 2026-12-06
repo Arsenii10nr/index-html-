@@ -1,8 +1,11 @@
+Oto cały poprawiony kod HTML. Możesz skopiować i wkleić go do pliku `formularz_nazwisko.html`.
+
+```
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Formularz</title>
 
 <style>
@@ -68,6 +71,12 @@ button {
     font-size: 16px;
     cursor: pointer;
 }
+
+progress {
+    width: 130px;
+    height: 15px;
+    vertical-align: middle;
+}
 </style>
 </head>
 
@@ -97,7 +106,7 @@ button {
         <input type="checkbox" name="zwierze" value="Koń"> Koń<br>
         <input type="checkbox" name="zwierze" value="Inne"> Inne<br>
 
-        <p>Jeśli wybrałeś Inne, to podaj swoje ulubione zwierzę poniżej.(maksymalnie 50 slow)</p>
+        <p>Jeśli wybrałeś Inne, to podaj swoje ulubione zwierzę poniżej.</p>
 
         <input type="text" name="inne" maxlength="50">
     </div>
@@ -119,8 +128,8 @@ button {
     <br>
 
     <p>
-    Gdybyś mógł mieć supermoc, jaka by to była,
-    uzasadnij krótko swoją odpowiedź:
+        Gdybyś mógł mieć supermoc, jaka by to była,
+        uzasadnij krótko swoją odpowiedź:
     </p>
 
     <textarea name="supermoc"></textarea>
@@ -142,10 +151,10 @@ button {
 
     <div class="sekcja">
         Jaka jest temperatura:
-        <input type="number" name="temperatura"><br>
+        <input type="range" name="temperatura" min="0" max="40"><br>
 
-        Ładowanie...
-        <input type="range" name="ladowanie">
+        Proszę czekać...
+        <progress value="60" max="100"></progress>
     </div>
 
 </div>
@@ -164,3 +173,5 @@ button {
 
 </body>
 </html>
+
+```
