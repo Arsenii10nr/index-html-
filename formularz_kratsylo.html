@@ -8,7 +8,6 @@
 <style>
 body {
     font-family: Arial, sans-serif;
-    background-color: white;
 }
 
 form {
@@ -18,43 +17,57 @@ form {
     padding: 10px;
 }
 
-.glowny {
+.uklad {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 0.65fr;
 }
 
 .sekcja {
     border: 1px solid black;
     padding: 15px;
-    min-height: 170px;
-}
-
-.pytanie {
-    border: 1px solid black;
-    padding: 20px;
-    min-height: 260px;
+    min-height: 225px;
 }
 
 .autor {
+    border: 1px solid black;
+    grid-column: 3;
+    grid-row: 1 / 4;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
+}
+
+.pytanie {
     border: 1px solid black;
+    grid-column: 1 / 3;
+    padding: 15px;
+    min-height: 225px;
+}
+
+.dol {
+    grid-column: 1 / 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.dol .sekcja {
+    min-height: 135px;
 }
 
 textarea {
     width: 90%;
-    height: 70px;
+    height: 60px;
 }
 
 input, select {
     margin: 5px;
 }
 
-.dol {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+progress {
+    width: 110px;
+    height: 15px;
+    vertical-align: middle;
 }
 
 .przyciski {
@@ -64,15 +77,9 @@ input, select {
 }
 
 button {
-    padding: 30px 10px;
+    padding: 25px 5px;
     font-size: 16px;
     cursor: pointer;
-}
-
-progress {
-    width: 130px;
-    height: 15px;
-    vertical-align: middle;
 }
 </style>
 </head>
@@ -81,7 +88,7 @@ progress {
 
 <form>
 
-<div class="glowny">
+<div class="uklad">
 
     <div class="sekcja">
         <p>Czy uprawiasz jakiś z wymienionych sportów?</p>
@@ -112,46 +119,44 @@ progress {
         <p>Arsenii Kratsylo<br>2F</p>
     </div>
 
-</div>
+    <div class="pytanie">
+        <p>Czy uprawiasz jakiś sport?</p>
 
-<div class="pytanie">
+        <input type="radio" name="sport2" value="Tak"> Tak<br>
+        <input type="radio" name="sport2" value="Nie"> Nie<br>
+        <input type="radio" name="sport2" value="Rzadko"> Rzadko<br>
 
-    <p>Czy uprawiasz jakiś sport?</p>
+        <br>
 
-    <input type="radio" name="sport2" value="Tak"> Tak<br>
-    <input type="radio" name="sport2" value="Nie"> Nie<br>
-    <input type="radio" name="sport2" value="Rzadko"> Rzadko<br>
-
-    <br>
-
-    <p>
+        <p>
         Gdybyś mógł mieć supermoc, jaka by to była,
         uzasadnij krótko swoją odpowiedź:
-    </p>
+        </p>
 
-    <textarea name="supermoc"></textarea>
-
-</div>
-
-<div class="dol">
-
-    <div class="sekcja">
-        Wpisz godzinę:
-        <input type="time" name="godzina"><br>
-
-        Wpisz datę:
-        <input type="date" name="data"><br>
-
-        Wybierz kolor:
-        <input type="color" name="kolor">
+        <textarea name="supermoc"></textarea>
     </div>
 
-    <div class="sekcja">
-        Jaka jest temperatura:
-        <input type="range" name="temperatura" min="0" max="40"><br>
+    <div class="dol">
 
-        Ladowanie...
-        <progress value="60" max="100"></progress>
+        <div class="sekcja">
+            Wpisz godzinę:
+            <input type="time" name="godzina"><br>
+
+            Wpisz datę:
+            <input type="date" name="data"><br>
+
+            Wybierz kolor:
+            <input type="color" name="kolor">
+        </div>
+
+        <div class="sekcja">
+            Jaka jest temperatura:
+            <input type="range" name="temperatura" min="0" max="40"><br>
+
+            Proszę czekać...
+            <progress value="60" max="100"></progress>
+        </div>
+
     </div>
 
 </div>
@@ -170,5 +175,3 @@ progress {
 
 </body>
 </html>
-
-```
